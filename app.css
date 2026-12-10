@@ -1,17 +1,17 @@
 :root {
-  --bg: #0b0d10;
-  --bg-glow: #16202b;
-  --card: #12161b;
-  --line: #222932;
-  --text: #e8ecf1;
-  --muted: #8a94a3;
-  --accent: #5eead4;
-  --accent-2: #a78bfa;
-  --warn: #fbbf24;
-  --bad: #fb7185;
-  --radius: 20px;
+  --bg: #0c0d10;
+  --bg-glow: rgba(52,211,153,.07);
+  --card: rgba(255,255,255,.035);
+  --line: rgba(255,255,255,.09);
+  --text: #f2f3f5;
+  --muted: #9aa0ab;
+  --accent: #34d399;
+  --accent-2: #5865F2;
+  --warn: #f5b453;
+  --bad: #f87171;
+  --radius: 16px;
   --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
-  --sans: "Inter", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", system-ui, sans-serif;
+  --sans: "Plus Jakarta Sans", "Noto Sans JP", system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -422,3 +422,16 @@ h1 {
     font-size: 11px;
   }
 }
+
+/* rds9 design unification */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vtOut .18s cubic-bezier(.22,.61,.21,1) both}
+::view-transition-new(root){animation:vtIn .32s cubic-bezier(.22,.61,.21,1) both}
+@keyframes vtOut{to{opacity:0;transform:translateY(-6px)}}
+@keyframes vtIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+body{animation:rise .5s cubic-bezier(.22,.61,.21,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.sitenav{display:flex;gap:20px;font-size:14px}
+.sitenav a{color:var(--muted);text-decoration:none}
+.sitenav a:hover{color:var(--text)}
+.sitenav a.on{color:var(--text);font-weight:700}
