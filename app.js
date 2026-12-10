@@ -58,9 +58,10 @@ function drawSpark() {
   if (history.length < 2) return;
   const step = W / (HISTORY - 1);
   const offset = HISTORY - history.length;
+  const maxV = Math.max(10, Math.ceil(Math.max(...history) * 1.2));
   const points = history.map((v, i) => {
     const x = (offset + i) * step;
-    const y = H - PAD - (Math.min(100, Math.max(0, v)) / 100) * (H - PAD * 2);
+    const y = H - PAD - (Math.min(maxV, Math.max(0, v)) / maxV) * (H - PAD * 2);
     return `${x.toFixed(1)},${y.toFixed(1)}`;
   });
   const line = `M${points.join(' L')}`;
