@@ -154,6 +154,34 @@ function render(data) {
   renderValue('bot-maki-users', makiUsers, true);
   renderValue('bot-maki-guilds', makiGuilds);
   renderValue('bot-maki-ping', makiPing);
+  renderValue('bot-maki-chat', maki?.chat_count ?? '—', true);
+  renderValue('bot-maki-cmd', maki?.cmd_count ?? '—', true);
+  if ($('rds9-uptime')) $('rds9-uptime').textContent = uptimeSec ? `稼働 ${formatDuration(uptimeSec)}` : '—';
+
+  // kyousancraft (2台目VPS)
+  const k = data.services?.kyousancraft;
+  if (k && k.status === 'online') {
+    if ($('kyousan-uptime')) $('kyousan-uptime').textContent = k.uptime_seconds ? `稼働 ${formatDuration(k.uptime_seconds)}` : '—';
+    setRing('k-cpu-ring', 'k-cpu', k.cpu_percent || 0);
+    if ($('k-cpu-sub')) $('k-cpu-sub').textContent = `${k.cpus || '—'} コア`;
+    const kMem = k.memory || {};
+    setRing('k-mem-ring', 'k-mem', kMem.percent || 0);
+    if ($('k-mem-sub')) $('k-mem-sub').textContent = kMem.total_mb ? `${(kMem.used_mb / 1024).toFixed(1)} GB / ${(kMem.total_mb / 1024).toFixed(1)} GB` : '—';
+    const kDisk = k.disk || {};
+    setRing('k-disk-ring', 'k-disk', kDisk.percent || 0);
+    if ($('k-disk-sub')) $('k-disk-sub').textContent = kDisk.total_gb ? `${kDisk.used_gb} GB / ${kDisk.total_gb} GB` : '—';
+    if ($('k-load')) $('k-load').textContent = (k.load || []).length ? k.load.map((n) => Number(n).toFixed(2)).join('  ') : '—';
+    if ($('k-bds-version')) $('k-bds-version').textContent = k.bds?.version || '—';
+    renderValue('k-players', k.bds?.players ?? '—');
+    if ($('k-players-max')) $('k-players-max').textContent = `/ ${k.bds?.max_players || 30}人`;
+    renderValue('k-links', k.links ?? '—');
+    if ($('k-mcxbox')) $('k-mcxbox').textContent = k.mcxbox?.online ? '公開中' : '停止中';
+    if ($('k-backup-latest')) $('k-backup-latest').textContent = k.backup_latest
+      ? new Date(k.backup_latest * 1000).toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+      : '—';
+  } else if ($('kyousan-uptime')) {
+    $('kyousan-uptime').textContent = '応答なし';
+  }
 
   // World War Bot
   const war = data.services?.worldwarbot;
@@ -299,3 +327,14 @@ async function tick() {
 // Initial tick
 tick();
 setInterval(tick, INTERVAL_MS);
+
+// VPS表示切り替え
+document.querySelectorAll('.vps-tabs button').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.vps-tabs button').forEach((b) => b.classList.toggle('on', b === btn));
+    const tab = btn.dataset.tab;
+    document.querySelectorAll('[data-panel]').forEach((panel) => {
+      panel.hidden = !(tab === 'all' || panel.dataset.panel === tab);
+    });
+  });
+});

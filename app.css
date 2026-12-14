@@ -435,3 +435,35 @@ body{animation:rise .5s cubic-bezier(.22,.61,.21,1) both}
 .sitenav a{color:var(--muted);text-decoration:none}
 .sitenav a:hover{color:var(--text)}
 .sitenav a.on{color:var(--text);font-weight:700}
+
+/* VPS 2台表示 */
+.vps-tabs {
+  display: flex;
+  gap: 22px;
+  margin: 8px 0 40px;
+  font-size: 14px;
+}
+.vps-tabs button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--muted);
+  cursor: pointer;
+}
+.vps-tabs button:hover { color: var(--text); }
+.vps-tabs button.on { color: var(--accent); font-weight: 700; }
+.vps-section { margin-bottom: 56px; }
+.vps-section[hidden] { display: none; }
+.vps-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 18px;
+}
+.vps-head h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}

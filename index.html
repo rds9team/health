@@ -15,7 +15,7 @@
   <meta property="og:image" content="https://rds9.net/icon.png?v=20261028">
   <meta property="og:site_name" content="rds9">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="./app.css?v=20261012b">
+  <link rel="stylesheet" href="./app.css?v=20261214">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700;800&display=swap" rel="stylesheet">
 </head>
@@ -34,7 +34,18 @@
       <p class="lede">このサーバーは <strong id="uptime">—</strong> 動き続けています。</p>
     </section>
 
-    <section class="grid" aria-label="システムの状況">
+    <nav class="vps-tabs" aria-label="表示切り替え">
+      <button type="button" data-tab="all" class="on">全体</button>
+      <button type="button" data-tab="rds9">rds9 VPS</button>
+      <button type="button" data-tab="kyousan">共産趣味クラフト</button>
+    </nav>
+
+    <section class="vps-section" data-panel="rds9">
+      <div class="vps-head">
+        <h2>rds9 VPS</h2>
+        <span class="sub" id="rds9-uptime">—</span>
+      </div>
+    <section class="grid" aria-label="rds9 VPSの状況">
       <!-- 1. CPU (お手本原本) -->
       <article class="card gauge">
         <h2>CPU</h2>
@@ -105,8 +116,7 @@
       <article class="card full bot-showcase">
         <div class="card-head">
           <h2>Bot 稼働状況 · 規模</h2>
-          <span class="sub">Active Bot Network</span>
-        </div>
+                  </div>
 
         <div class="bot-list">
           <!-- まきぐもぼっと -->
@@ -114,7 +124,6 @@
             <div class="bot-header">
               <div class="bot-title-group">
                 <span class="bot-name">まきぐもぼっと</span>
-                <span class="badge-public">一般公開中</span>
               </div>
             </div>
             <div class="bot-metrics">
@@ -130,6 +139,14 @@
                 <span class="metric-label">Ping</span>
                 <span class="metric-val"><strong id="bot-maki-ping">—</strong> <span class="unit">ms</span></span>
               </div>
+              <div class="metric-item">
+                <span class="metric-label">チャット</span>
+                <span class="metric-val"><strong id="bot-maki-chat">—</strong> <span class="unit">回</span></span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">コマンド</span>
+                <span class="metric-val"><strong id="bot-maki-cmd">—</strong> <span class="unit">回</span></span>
+              </div>
             </div>
           </div>
 
@@ -138,7 +155,6 @@
             <div class="bot-header">
               <div class="bot-title-group">
                 <span class="bot-name">世界大戦bot</span>
-                <span class="badge-public">一般公開中</span>
               </div>
             </div>
             <div class="bot-metrics">
@@ -162,7 +178,6 @@
             <div class="bot-header">
               <div class="bot-title-group">
                 <span class="bot-name">認証bot</span>
-                <span class="badge-public">一般公開中</span>
               </div>
             </div>
             <div class="bot-metrics">
@@ -186,7 +201,6 @@
             <div class="bot-header">
               <div class="bot-title-group">
                 <span class="bot-name">なりすましchat</span>
-                <span class="badge-public">一般公開中</span>
               </div>
             </div>
             <div class="bot-metrics">
@@ -210,7 +224,6 @@
             <div class="bot-header">
               <div class="bot-title-group">
                 <span class="bot-name">VC自動作成bot</span>
-                <span class="badge-public">一般公開中</span>
               </div>
             </div>
             <div class="bot-metrics">
@@ -234,7 +247,6 @@
             <div class="bot-header">
               <div class="bot-title-group">
                 <span class="bot-name">Linkord 公式Bot</span>
-                <span class="badge-public">一般公開中</span>
               </div>
             </div>
             <div class="bot-metrics">
@@ -258,7 +270,6 @@
             <div class="bot-header">
               <div class="bot-title-group">
                 <span class="bot-name">biord</span>
-                <span class="badge-public">一般公開中</span>
               </div>
             </div>
             <div class="bot-metrics">
@@ -292,12 +303,102 @@
         </dl>
       </article>
     </section>
+    </section>
+
+    <section class="vps-section" data-panel="kyousan">
+      <div class="vps-head">
+        <h2>共産趣味クラフト</h2>
+        <span class="sub" id="kyousan-uptime">—</span>
+      </div>
+      <section class="grid" aria-label="共産趣味クラフトの状況">
+        <article class="card gauge">
+          <h2>CPU</h2>
+          <div class="ring" id="k-cpu-ring">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="track" cx="60" cy="60" r="52"></circle>
+              <circle class="bar" cx="60" cy="60" r="52" transform="rotate(-90 60 60)"></circle>
+            </svg>
+            <div class="ring-label">
+              <span class="num" id="k-cpu">0</span>
+              <span class="unit">%</span>
+            </div>
+          </div>
+          <p class="sub" id="k-cpu-sub">8 コア</p>
+        </article>
+
+        <article class="card gauge">
+          <h2>メモリ</h2>
+          <div class="ring" id="k-mem-ring">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="track" cx="60" cy="60" r="52"></circle>
+              <circle class="bar" cx="60" cy="60" r="52" transform="rotate(-90 60 60)"></circle>
+            </svg>
+            <div class="ring-label">
+              <span class="num" id="k-mem">0</span>
+              <span class="unit">%</span>
+            </div>
+          </div>
+          <p class="sub" id="k-mem-sub">— / —</p>
+        </article>
+
+        <article class="card gauge">
+          <h2>ストレージ</h2>
+          <div class="ring" id="k-disk-ring">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="track" cx="60" cy="60" r="52"></circle>
+              <circle class="bar" cx="60" cy="60" r="52" transform="rotate(-90 60 60)"></circle>
+            </svg>
+            <div class="ring-label">
+              <span class="num" id="k-disk">0</span>
+              <span class="unit">%</span>
+            </div>
+          </div>
+          <p class="sub" id="k-disk-sub">— / —</p>
+        </article>
+
+        <article class="card full">
+          <div class="bot-list" style="margin-top:0">
+            <div class="bot-card">
+              <div class="bot-header">
+                <div class="bot-title-group">
+                  <span class="bot-name">マイクラ統合版</span>
+                  <span class="bot-subnote" id="k-bds-version">—</span>
+                </div>
+              </div>
+              <div class="bot-metrics">
+                <div class="metric-item main-metric">
+                  <span class="metric-label">プレイヤー</span>
+                  <span class="metric-val"><strong id="k-players">—</strong> <span class="unit" id="k-players-max">/ 30人</span></span>
+                </div>
+                <div class="metric-item">
+                  <span class="metric-label">連携登録</span>
+                  <span class="metric-val"><strong id="k-links">—</strong> <span class="unit">人</span></span>
+                </div>
+                <div class="metric-item">
+                  <span class="metric-label">フレンド公開</span>
+                  <span class="metric-val"><strong id="k-mcxbox">—</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card stats">
+          <h2>くわしく</h2>
+          <dl>
+            <div><dt>ロードアベレージ</dt><dd id="k-load">—</dd></div>
+            <div><dt>バックアップ</dt><dd id="k-backup">毎日 04:00</dd></div>
+            <div><dt>最終バックアップ</dt><dd id="k-backup-latest">—</dd></div>
+          </dl>
+        </article>
+      </section>
+    </section>
 
     <footer class="foot">
       <span>Powered by <a href="https://rds9.net">rds9team</a></span>
       <span>pm2 で常駐中 · <a href="https://api.rds9.net/health" target="_blank">api.rds9.net/health</a> · <a href="https://api.rds9.net/api/status" target="_blank">/api/status</a></span>
     </footer>
   </main>
-  <script src="./app.js?v=20261210" defer></script>
+  <script src="./app.js?v=20261214" defer></script>
 </body>
 </html>
