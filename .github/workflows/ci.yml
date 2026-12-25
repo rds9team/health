@@ -1,0 +1,12 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: git ls-files '*.js' '*.mjs' | grep -vE '\.min\.|\.config\.m?js$' | xargs -rn1 node --check
+      - run: git ls-files '*.js' '*.mjs' | grep -vE '\.min\.|\.config\.m?js$' | xargs -r npx -y @biomejs/biome@2.6.12 lint --only=correctness/noConstAssign --only=correctness/noUnreachable --only=correctness/noSelfAssign --only=correctness/useIsNan --only=suspicious/noDuplicateObjectKeys --only=suspicious/noDuplicateCase --only=suspicious/noDuplicateElseIf
